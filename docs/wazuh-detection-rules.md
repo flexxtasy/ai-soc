@@ -1,6 +1,14 @@
 # Wazuh Detection Rules Mapped to MITRE ATT&CK
 
-Deployment-ready detection rules for Ramiro's single-node Wazuh (Docker) homelab.
+> [!warning] Written for Wazuh 4.x, not yet checked against this homelab
+> The homelab manager runs **Wazuh 5.0.0 (rc3)**. Its ruleset is the new engine format
+> (JSON decoders/integrations under `/var/wazuh-manager/data/ruleset`). None of the 4.x
+> built-in rule IDs below (5716, 5720, 5760, 5763, 60105-60228, 504) are in it, and the
+> `/var/ossec/...` paths don't exist there. Treat this as an ATT&CK mapping plan. The
+> rules have to be ported to 5.0 and tested against real alerts before anyone calls them
+> deployable.
+
+Detection rules for Ramiro's single-node Wazuh (Docker) homelab, written against the Wazuh 4.x ruleset.
 Built-in rule IDs (100000-range reserved for custom) are from the current Wazuh 4.x ruleset.
 Custom rules go in `/var/ossec/etc/rules/local_rules.xml` (IDs 100000–119999); each
 custom rule carries a `<mitre>` block so mappings surface in the MITRE ATT&CK tab of
